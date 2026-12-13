@@ -1,0 +1,7 @@
+[
+  { "q": "Berapa hari sebelumnya harus pesan?", "a": "CONTOH: paling lambat H-1 sebelum pukul 18.00.", "placeholder": true },
+  { "q": "Bisa ubah atau batal?", "a": "CONTOH: perubahan paling lambat H-1.", "placeholder": true },
+  { "q": "Bisa diantar? Ke mana saja?", "a": "CONTOH: area dan ongkir dikonfirmasi via WhatsApp.", "placeholder": true },
+  { "q": "Bayarnya pakai apa?", "a": "CONTOH: QRIS atau transfer, instruksi dikirim via WhatsApp.", "placeholder": true },
+  { "q": "Tahan berapa lama?", "a": "CONTOH: suhu ruang dan kulkas.", "placeholder": true }
+]

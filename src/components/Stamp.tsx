@@ -21,7 +21,7 @@ export function Stamp({
       </defs>
       <circle cx="64" cy="64" r="62" fill="var(--cream)" stroke="var(--green)" strokeWidth="3" />
       <circle cx="64" cy="64" r="34" fill="none" stroke="var(--green)" strokeWidth="2" />
-      <text fill="var(--green)" style={{ font: "600 11.5px var(--font-label)", letterSpacing: "2.6px", textTransform: "uppercase" }}>
+      <text fill="var(--green)" style={{ font: "600 11.5px var(--font-label)", letterSpacing: "1.9px", textTransform: "uppercase" }}>
         <textPath href={`#${pathId}`}>{ringText}</textPath>
       </text>
       <text x="64" y={sub ? 61 : 70} textAnchor="middle" fill="var(--green)" style={{ font: "800 20px var(--font-display)" }}>

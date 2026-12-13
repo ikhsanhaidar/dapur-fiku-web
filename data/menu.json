@@ -1,0 +1,51 @@
+{
+  "categories": [
+    { "id": "jus", "label": "Jus" },
+    { "id": "kue-kering", "label": "Kue kering" },
+    { "id": "hampers", "label": "Hampers" }
+  ],
+  "products": [
+    {
+      "id": "jus-mangga", "name": "Jus Mangga (contoh)", "category": "jus",
+      "description": "CONTOH: mangga harum manis tanpa pengawet.", "image": null,
+      "featured": true, "fullDates": [], "placeholder": true,
+      "sizes": [
+        { "id": "250ml", "label": "Botol 250 ml", "price": 15000 },
+        { "id": "1l", "label": "Botol 1 L", "price": 45000, "packagingFee": 2000 }
+      ]
+    },
+    {
+      "id": "jus-jambu", "name": "Jus Jambu (contoh)", "category": "jus",
+      "description": "CONTOH: jambu merah segar.", "image": null,
+      "featured": false, "fullDates": ["2026-12-19"], "placeholder": true,
+      "sizes": [{ "id": "250ml", "label": "Botol 250 ml", "price": 15000 }]
+    },
+    {
+      "id": "nastar", "name": "Nastar (contoh)", "category": "kue-kering",
+      "description": "CONTOH: mentega, isi selai nanas.", "image": null,
+      "featured": true, "fullDates": [], "placeholder": true,
+      "sizes": [
+        { "id": "kecil", "label": "Toples kecil", "price": 60000 },
+        { "id": "besar", "label": "Toples besar", "price": 110000 }
+      ]
+    },
+    {
+      "id": "kastengel", "name": "Kastengel (contoh)", "category": "kue-kering",
+      "description": "CONTOH: keju edam.", "image": null,
+      "featured": false, "fullDates": [], "placeholder": true,
+      "sizes": [{ "id": "kecil", "label": "Toples kecil", "price": 65000 }]
+    },
+    {
+      "id": "hampers-mini", "name": "Hampers Mini (contoh)", "category": "hampers",
+      "description": "CONTOH: 2 toples kue kering dalam kotak.", "image": null,
+      "featured": false, "fullDates": [], "placeholder": true,
+      "sizes": [{ "id": "paket", "label": "Paket", "price": 150000 }]
+    },
+    {
+      "id": "hampers-besar", "name": "Hampers Besar (contoh)", "category": "hampers",
+      "description": "CONTOH: 4 toples kue kering dan 2 botol jus.", "image": null,
+      "featured": false, "fullDates": [], "placeholder": true,
+      "sizes": [{ "id": "paket", "label": "Paket", "price": 350000 }]
+    }
+  ]
+}

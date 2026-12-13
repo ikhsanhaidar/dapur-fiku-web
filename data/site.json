@@ -1,0 +1,29 @@
+{
+  "placeholder": true,
+  "name": "Dapur Fiku",
+  "categoryLabel": "Premium dessert & beverages",
+  "whatsapp": "6281234567890",
+  "instagram": "https://instagram.com/",
+  "address": "CONTOH: Jl. Contoh No. 1",
+  "mapsUrl": "https://maps.google.com/",
+  "pickupHours": "CONTOH: Setiap hari, 10.00–17.00",
+  "cutoffTime": "18:00",
+  "maxDaysAhead": 14,
+  "closedDates": [],
+  "heroLine": "CONTOH: Jus segar, kue kering, dan hampers rumahan. Pilih tanggal ambilnya, kami siapkan khusus untukmu.",
+  "whyPreorder": [
+    { "title": "Dibuat setelah dipesan", "text": "Yang kamu terima dibuat untuk pesananmu." },
+    { "title": "Kamu pilih tanggalnya", "text": "Pesan jauh hari untuk acara, atau H-1 untuk besok." },
+    { "title": "Kuota per hari dibatasi", "text": "Disesuaikan kapasitas dapur, supaya tiap pesanan diurus teliti." }
+  ],
+  "about": {
+    "title": "CONTOH: Arti nama Fiku",
+    "story": "CONTOH: Cerita singkat siapa di balik Dapur Fiku, sejak kapan, dan kenapa sistemnya pre-order."
+  },
+  "events": {
+    "text": "Arisan, ulang tahun, kantor, atau hampers. CONTOH: minimal pesanan dan berapa hari sebelumnya.",
+    "whatsappGreeting": "Halo Dapur Fiku, saya mau tanya pesanan untuk acara/hampers.",
+    "image": null
+  },
+  "askGreeting": "Halo Dapur Fiku, saya mau tanya soal PO."
+}

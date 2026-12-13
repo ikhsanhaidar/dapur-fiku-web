@@ -1,0 +1,180 @@
+:root {
+  --green: #1b3f12;
+  --green-2: #2e6a1c;
+  --mustard: #e8a41c;
+  --mustard-2: #d9951a;
+  --cream: #f7eedb;
+  --cream-2: #e5dcc6;
+  --muted-on-green: #dcd3bc;
+  --muted: #4a5a3c;
+  --line-on-green: #4e6b3f;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-label: var(--font-fredoka), system-ui, sans-serif;
+  --font-body: var(--font-nunito), system-ui, sans-serif;
+
+  --page-width: 520px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--green);
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(27, 63, 18, 0.07) 1px, transparent 1.2px);
+  background-size: 7px 7px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Kolom konten: rapi di HP, tetap terbaca di laptop. */
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  min-height: 100dvh;
+  border-inline: 3px solid var(--green);
+  background: inherit;
+}
+
+@media (max-width: 520px) {
+  .page {
+    border-inline: 0;
+  }
+}
+
+a {
+  color: var(--green);
+}
+
+a:hover {
+  color: var(--green-2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--green-2);
+  outline-offset: 3px;
+}
+
+/* Di blok hijau, cincin fokus hijau nyaris tak terlihat (1,8:1). */
+.on-green :focus-visible,
+footer :focus-visible {
+  outline-color: var(--mustard);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+h1 em,
+h2 em,
+h3 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--green-2);
+}
+
+.on-green h2 em,
+.on-green h1 em {
+  color: var(--mustard);
+}
+
+.on-mustard h2 em {
+  color: var(--green);
+}
+
+.eyebrow {
+  font: 600 12px/1.3 var(--font-label);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green-2);
+}
+
+.on-green .eyebrow {
+  color: var(--mustard);
+}
+
+.on-mustard .eyebrow {
+  color: var(--green);
+}
+
+.label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  font: 600 14px var(--font-label);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-primary {
+  min-height: 58px;
+  background: var(--green);
+  color: var(--cream);
+}
+
+.btn-primary:hover {
+  background: var(--green-2);
+  border-color: var(--green-2);
+  color: var(--cream);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--green);
+}
+
+.btn-outline:hover {
+  background: rgba(27, 63, 18, 0.06);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

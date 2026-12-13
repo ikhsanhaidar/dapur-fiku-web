@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Fredoka, Nunito } from "next/font/google";
+import Script from "next/script";
 import { getContent } from "@/lib/content";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ const nunito = Nunito({
 });
 
 const { site } = getContent();
+const analyticsId = process.env.NEXT_PUBLIC_ANALYTICS_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.URL ?? "http://localhost:3000"),
@@ -43,7 +45,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={`${fraunces.variable} ${fredoka.variable} ${nunito.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {analyticsId && (
+          <Script src="https://cloud.umami.is/script.js" data-website-id={analyticsId} strategy="afterInteractive" />
+        )}
+      </body>
     </html>
   );
 }

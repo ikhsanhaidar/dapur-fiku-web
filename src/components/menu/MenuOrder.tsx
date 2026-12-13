@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "react";
 import type { Menu, Site } from "@/lib/content";
 import { availableDates, formatDateLong, type DateRules } from "@/lib/dates";
 import { buildMessage, orderLines, problems, setQty, totals, waUrl } from "@/lib/order";
@@ -21,15 +21,18 @@ export function MenuOrder({ menu, site }: { menu: Menu; site: Site }) {
 
   // Tanggal dihitung di browser (bukan saat build) dan diperbarui tiap menit supaya cutoff tetap akurat.
   const [dates, setDates] = useState<string[] | null>(null);
-  useEffect(() => {
-    const refresh = () => {
-      const next = availableDates(new Date(), rules);
-      setDates((prev) => (prev && prev.join() === next.join() ? prev : next));
-    };
-    refresh();
-    const timer = setInterval(refresh, REFRESH_MS);
-    return () => clearInterval(timer);
+  const refreshDates = useCallback(() => {
+    const next = availableDates(new Date(), rules);
+    setDates((prev) => (prev && prev.join() === next.join() ? prev : next));
+    return next;
   }, [rules]);
+  useEffect(() => {
+    // Jam hanya boleh dibaca setelah mount (render server tidak boleh memakai waktu sekarang).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    refreshDates();
+    const timer = setInterval(refreshDates, REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [refreshDates]);
 
   const [order, update] = useOrderState(menu.products, dates);
   const [category, setCategory] = useState<string | null>(null);
@@ -38,6 +41,11 @@ export function MenuOrder({ menu, site }: { menu: Menu; site: Site }) {
   const sum = totals(lines);
   const missing = problems(order, lines);
   const href = missing.length === 0 ? waUrl(site.whatsapp, buildMessage(order, lines)) : null;
+
+  // Daftar tanggal diperbarui tiap menit; saat kirim, cek ulang supaya tanggal yang baru lewat cutoff tidak terkirim.
+  const confirmDateStillOpen = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (order.date && !refreshDates().includes(order.date)) event.preventDefault();
+  };
 
   const visible = category ? menu.products.filter((p) => p.category === category) : menu.products;
   const cutoffLabel = site.cutoffTime.replace(":", ".");
@@ -106,6 +114,7 @@ export function MenuOrder({ menu, site }: { menu: Menu; site: Site }) {
         packaging={sum.packaging}
         problem={missing[0]}
         href={href}
+        onSend={confirmDateStillOpen}
       />
     </>
   );

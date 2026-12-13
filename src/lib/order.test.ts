@@ -154,6 +154,18 @@ describe("waUrl", () => {
   });
 });
 
+describe("waUrl with broken text", () => {
+  it("does not throw on a half-cut emoji and replaces it", () => {
+    const text = "Nama: Rina \uD83C";
+    expect(() => waUrl("6281234567890", text)).not.toThrow();
+    expect(new URL(waUrl("6281234567890", text)).searchParams.get("text")).toBe("Nama: Rina �");
+  });
+
+  it("keeps whole emoji untouched", () => {
+    expect(new URL(waUrl("6281234567890", "🍰 x 2")).searchParams.get("text")).toBe("🍰 x 2");
+  });
+});
+
 describe("setQty", () => {
   const key = itemKey("jus", "1l");
 

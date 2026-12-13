@@ -70,6 +70,25 @@ describe("MenuOrder", () => {
     expect(screen.getByRole("button", { name: "Kurangi Jus Mangga Botol 1 L" })).toBeEnabled();
   });
 
+  it("refuses to send a date whose cutoff passed while the page was open", async () => {
+    vi.setSystemTime(new Date("2026-12-18T10:59:50Z")); // 17.59.50 WIB
+    const user = await setup();
+    await user.click(screen.getByRole("button", { name: "Tambah Nastar Toples kecil" }));
+    await user.click(screen.getByRole("radio", { name: "Sabtu, 19 Desember 2026" }));
+    await user.type(screen.getByLabelText("Nama pemesan"), "Rina");
+    const link = sendLink();
+
+    vi.setSystemTime(new Date("2026-12-18T11:00:30Z")); // lewat cutoff 18.00 WIB
+    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+    act(() => {
+      link.dispatchEvent(click);
+    });
+
+    expect(click.defaultPrevented).toBe(true);
+    expect(screen.queryByRole("radio", { name: "Sabtu, 19 Desember 2026" })).not.toBeInTheDocument();
+    expect(screen.getByText("Pilih tanggal")).toBeInTheDocument();
+  });
+
   it("counts rapid taps that land before a re-render", async () => {
     await setup();
     const add = screen.getByRole("button", { name: "Tambah Nastar Toples besar" });

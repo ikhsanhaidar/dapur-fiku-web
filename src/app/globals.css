@@ -65,6 +65,12 @@ a:hover {
   outline-offset: 3px;
 }
 
+/* Di blok hijau, cincin fokus hijau nyaris tak terlihat (1,8:1). */
+.on-green :focus-visible,
+footer :focus-visible {
+  outline-color: var(--mustard);
+}
+
 h1,
 h2,
 h3 {

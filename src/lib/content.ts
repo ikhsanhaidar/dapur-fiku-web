@@ -112,6 +112,24 @@ export function getContent(): Content {
   return cached;
 }
 
+/** Nomor contoh di data awal; pesanan ke nomor ini akan nyasar. */
+export const SAMPLE_WHATSAPP = "6281234567890";
+const SAMPLE_TEXT = /\bcontoh\b/i;
+
+/** Semua teks yang masih berisi kata "contoh", dengan path yang bisa dicari di folder data/. */
+function sampleTexts(value: unknown, path: string, found: string[]): void {
+  if (typeof value === "string") {
+    if (SAMPLE_TEXT.test(value)) found.push(path);
+  } else if (Array.isArray(value)) {
+    value.forEach((item, i) => {
+      const id = item && typeof item === "object" && "id" in item ? String(item.id) : String(i);
+      sampleTexts(item, `${path}[${id}]`, found);
+    });
+  } else if (value && typeof value === "object") {
+    for (const [key, child] of Object.entries(value)) sampleTexts(child, `${path}.${key}`, found);
+  }
+}
+
 export function findPlaceholders(c: Content): string[] {
   const found: string[] = [];
   if (c.site.placeholder) found.push("site");
@@ -119,5 +137,10 @@ export function findPlaceholders(c: Content): string[] {
   c.faq.forEach((f, i) => {
     if (f.placeholder) found.push(`faq[${i}]`);
   });
+  if (c.site.whatsapp === SAMPLE_WHATSAPP) found.push("site.whatsapp");
+  sampleTexts(c.site, "site", found);
+  sampleTexts(c.menu, "menu", found);
+  sampleTexts(c.faq, "faq", found);
+  sampleTexts(c.reviews, "reviews", found);
   return found;
 }

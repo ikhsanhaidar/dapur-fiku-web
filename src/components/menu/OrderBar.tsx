@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { track } from "@/lib/analytics";
 import { formatRupiah } from "@/lib/money";
 import styles from "./menu.module.css";
@@ -8,12 +9,14 @@ export function OrderBar({
   packaging,
   problem,
   href,
+  onSend,
 }: {
   itemCount: number;
   total: number;
   packaging: number;
   problem: string | undefined;
   href: string | null;
+  onSend: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   return (
     <div className={styles.bar}>
@@ -32,7 +35,10 @@ export function OrderBar({
           href={href}
           target="_blank"
           rel="noopener"
-          onClick={() => track("kirim_whatsapp")}
+          onClick={(event) => {
+            onSend(event);
+            if (!event.defaultPrevented) track("kirim_whatsapp");
+          }}
         >
           Kirim ke WhatsApp
         </a>

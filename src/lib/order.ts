@@ -104,6 +104,11 @@ export function buildMessage(state: OrderState, lines: OrderLine[]): string {
   return rows.join("\n");
 }
 
+/** Emoji yang terpotong setengah (surrogate tunggal) membuat encodeURIComponent melempar error. */
+function wellFormed(text: string): string {
+  return Array.from(text, (ch) => (ch.length === 1 && ch >= "\uD800" && ch <= "\uDFFF" ? "\uFFFD" : ch)).join("");
+}
+
 export function waUrl(phone: string, text: string): string {
-  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(wellFormed(text))}`;
 }

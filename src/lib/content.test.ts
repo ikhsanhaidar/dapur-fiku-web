@@ -72,11 +72,42 @@ describe("findPlaceholders", () => {
     faq.forEach((_, i) => expect(found).toContain(`faq[${i}]`));
   });
 
-  it("returns nothing when no placeholder flags remain", () => {
+  const unflagged = (): Raw => {
     const raw = sample();
     delete raw.site.placeholder;
     raw.menu.products.forEach((p: Raw) => delete p.placeholder);
     raw.faq.forEach((f: Raw) => delete f.placeholder);
-    expect(findPlaceholders(parseContent(raw))).toEqual([]);
+    return raw;
+  };
+
+  it("still finds sample text and the dummy number after flags are removed", () => {
+    const found = findPlaceholders(parseContent(unflagged()));
+    expect(found).toContain("site.whatsapp");
+    expect(found).toContain("site.address");
+    expect(found).toContain("site.events.text");
+    expect(found).toContain("menu.products[nastar].name");
+    expect(found).toContain("faq[0].a");
+  });
+
+  it("returns nothing for real-looking content", () => {
+    const raw = unflagged();
+    const clean = (value: unknown): unknown =>
+      typeof value === "string"
+        ? value.replace(/CONTOH:?\s*/gi, "").replace(/\s*\(contoh\)/gi, "")
+        : Array.isArray(value)
+          ? value.map(clean)
+          : value && typeof value === "object"
+            ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, clean(v)]))
+            : value;
+    const real = clean(raw) as Raw;
+    real.site.whatsapp = "6285711112222";
+    expect(findPlaceholders(parseContent(real))).toEqual([]);
+  });
+
+  it("does not flag words that merely contain 'contoh'", () => {
+    const raw = unflagged();
+    raw.site.whatsapp = "6285711112222";
+    raw.site.address = "Jl. Percontohan No. 3";
+    expect(findPlaceholders(parseContent(raw))).not.toContain("site.address");
   });
 });
